@@ -5,6 +5,8 @@ public class MineField {
     private int heigth;
     private MineBox[][] box;
     private int mineCount;
+    private int openedBoxesCount;
+    private boolean explosion;
 
     MineField(int width, int heigth) {
         this.heigth = heigth;
@@ -16,14 +18,16 @@ public class MineField {
             }
         }
         mineCount = 0;
+        openedBoxesCount = 0;
+        explosion = false;
     }
-    
+
     boolean placeMine(int x, int y) {
-        if(box[y][x].placeMine()) {
+        if (box[y][x].placeMine()) {
             mineCount++;
-            for(int i = y - 1; i <= y + 1; i++) {
-                for(int j = x - 1; j <= x + 1; j++) {
-                    if(i >= 0 && i <= heigth - 1 && j >= 0 && j <= width - 1) {
+            for (int i = y - 1; i <= y + 1; i++) {
+                for (int j = x - 1; j <= x + 1; j++) {
+                    if (i >= 0 && i <= heigth - 1 && j >= 0 && j <= width - 1) {
                         box[i][j].increaseDangerLevel();
                     }
                 }
@@ -32,22 +36,77 @@ public class MineField {
         }
         return false;
     }
-    
+
     boolean toggleFlag(int x, int y) {
-        if(box[y][x].toggleFlag()) {
+        if (box[y][x].toggleFlag()) {
             return true;
         }
         return false;
     }
-    
+
+    boolean openBox(int x, int y) {
+        if (box[y][x].openBox()) {
+            openedBoxesCount++;
+            if (box[y][x].hasMine()) {
+                detonateMines();
+
+            } else {
+                openSafeBoxes(x, y);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private void openSafeBoxes(int x, int y) {
+        if (box[y][x].openBox()) {
+            openedBoxesCount++;
+        }
+
+        if (box[y][x].getDangerLevel() != 0) {
+            return;
+        } else {
+            for (int i = y - 1; i <= y + 1; i++) {
+                for (int j = x - 1; j <= x + 1; j++) {
+                    if (i >= 0 && i <= heigth - 1 && j >= 0 && j <= width - 1) {
+                        if (i != y || j != x) {
+                            if (!box[i][j].isOpen() && !box[i][j].hasFlag()) {
+                                openSafeBoxes(j, i);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private void detonateMines() {
+        for (int i = 0; i < heigth; i++) {
+            for (int j = 0; j < width; j++) {
+                if (box[i][j].hasMine()) {
+                    box[i][j].openBox();
+                }
+            }
+        }
+        explosion = true;
+    }
+
+    boolean hasExploded() {
+        return explosion;
+    }
+
     int getMineCount() {
         return mineCount;
     }
-    
+
+    int getOpenedBoxesCount() {
+        return openedBoxesCount;
+    }
+
     int getHeight() {
         return heigth;
     }
-    
+
     int getWidth() {
         return width;
     }

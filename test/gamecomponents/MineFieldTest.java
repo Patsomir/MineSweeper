@@ -24,6 +24,18 @@ public class MineFieldTest {
     }
     
     @Test
+    public void MineField_withArbitraryArguments_noOpenedBoxes() {
+        MineField newField = new MineField(8, 10);
+        Assert.assertEquals(0, newField.getOpenedBoxesCount());
+    }
+    
+    @Test
+    public void MineField_withArbitraryArguments_fieldHasNotExploded() {
+        MineField newField = new MineField(8, 10);
+        Assert.assertFalse(newField.hasExploded());
+    }
+    
+    @Test
     public void placeMine_whenInvokedOnAnEmptyField_mineCountIsOne() {
         MineField newField = new MineField(3, 4);
         newField.placeMine(2, 3);
@@ -62,5 +74,73 @@ public class MineFieldTest {
         MineField newField = new MineField(3, 4);
         newField.toggleFlag(2, 3);
         Assert.assertTrue(newField.toggleFlag(2, 3));
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnAnUnopenedBox_returnTrue() {
+        MineField newField = new MineField(3, 4);
+        Assert.assertTrue(newField.openBox(2, 3));
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnAnUnopenedNonSafeBox_incrementOpenBoxes() {
+        MineField newField = new MineField(3, 4);
+        newField.placeMine(2, 2);
+        newField.openBox(2, 3);
+        Assert.assertEquals(1, newField.getOpenedBoxesCount());
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnAnOpenedBox_returnFalse() {
+        MineField newField = new MineField(3, 4);
+        newField.openBox(2, 3);
+        Assert.assertFalse(newField.openBox(2, 3));
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnAnOpenedBox_OpenBoxesRemainTheSame() {
+        MineField newField = new MineField(3, 4);
+        newField.placeMine(2, 2);
+        newField.openBox(2, 3);
+        newField.openBox(2, 3);
+        Assert.assertEquals(1, newField.getOpenedBoxesCount());
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnAMinedBox_detonateMines() {
+        MineField newField = new MineField(3, 4);
+        newField.placeMine(2, 2);
+        newField.openBox(2, 2);
+        Assert.assertTrue(newField.hasExploded());
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnANonMinedBox_MinesHaveNotExploded() {
+        MineField newField = new MineField(3, 4);
+        newField.placeMine(2, 2);
+        newField.openBox(2, 3);
+        Assert.assertFalse(newField.hasExploded());
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnAFlagedBox_returnFalse() {
+        MineField newField = new MineField(3, 4);
+        newField.toggleFlag(2, 2);
+        Assert.assertFalse(newField.openBox(2, 2));
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnAnEmptyThreeOnThreeField_openAllBoxes() {
+        MineField newField = new MineField(3, 3);
+        newField.openBox(1, 1);
+        Assert.assertEquals(9, newField.getOpenedBoxesCount());
+    }
+    
+    @Test
+    public void openBox_whenInvokedOnSafeBoxOfAThreeOnThreeFieldWithOneMine_openEightBoxes() {
+        MineField newField = new MineField(3, 3);
+        newField.placeMine(0, 0);
+        newField.openBox(2, 2);
+        Assert.assertEquals(8, newField.getOpenedBoxesCount());
     }
 }
