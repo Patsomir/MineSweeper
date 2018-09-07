@@ -33,6 +33,13 @@ public class MineField {
         return false;
     }
     
+    boolean toggleFlag(int x, int y) {
+        if(box[y][x].toggleFlag()) {
+            return true;
+        }
+        return false;
+    }
+    
     int getMineCount() {
         return mineCount;
     }

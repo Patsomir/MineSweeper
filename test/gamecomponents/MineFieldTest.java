@@ -50,4 +50,17 @@ public class MineFieldTest {
         newField.placeMine(2, 3);
         Assert.assertFalse(newField.placeMine(2, 3));
     }
+    
+    @Test
+    public void toggleFlag_whenInvokedOnAnEmptyField_returnTrue() {
+        MineField newField = new MineField(3, 4);
+        Assert.assertTrue(newField.toggleFlag(2, 3));
+    }
+    
+    @Test
+    public void toggleFlag_whenInvokedOnAnEmptyFieldOnTheSameBoxTwice_returnTrue() {
+        MineField newField = new MineField(3, 4);
+        newField.toggleFlag(2, 3);
+        Assert.assertTrue(newField.toggleFlag(2, 3));
+    }
 }
