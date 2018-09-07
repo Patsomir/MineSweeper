@@ -34,7 +34,7 @@ public class MineBox {
     }
 
     boolean openBox() {
-        if(!open && !flag) {
+        if (!open && !flag) {
             open = true;
             return true;
         }
