@@ -194,6 +194,6 @@ public class MineBoxTest {
         box.openBox();
         box.print();
 
-        Assert.assertEquals("\u2600", output.toString());
+        Assert.assertEquals("\u2666", output.toString());
     }
 }

@@ -65,7 +65,7 @@ public class MineSweaper {
         System.out.println("------------");
         System.out.println();
         while(true) {
-            System.out.println("Mine Count: " + startingMines + "  Opened Boxes" + gameBoard.getOpenedBoxesCount());
+            System.out.println("Mine Count: " + startingMines + "  Opened Boxes: " + gameBoard.getOpenedBoxesCount());
             System.out.println();
             
             gameBoard.print();

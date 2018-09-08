@@ -69,7 +69,7 @@ public class MineBox {
                 System.out.print(dangerLevel);
             }
         } else {
-            System.out.print('\u2600');
+            System.out.print('\u2666');
         }
     }
 }

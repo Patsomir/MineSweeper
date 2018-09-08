@@ -112,12 +112,46 @@ public class MineField {
     }
     
     public void print() {
+        System.out.print("  ");
+        for(int i = 0; i < width; i++) {
+            if(i/10 != 0) {
+                System.out.print(i/10);
+            } else {
+                System.out.print(' ');
+            }
+            
+            System.out.print(' ');
+        }
+        System.out.println();
+        
+        System.out.print("  ");
+        for(int i = 0; i < width; i++) {
+            System.out.print(i%10);
+            System.out.print(' ');
+        }
+        System.out.println();
+        System.out.print("┌ ");
+        for(int i = 0; i < width; i++) {
+            System.out.print('─');
+            System.out.print(' ');
+        }
+        System.out.println('┐');
+        
         for(int i = 0; i < heigth; i++) {
+            System.out.print("| ");
             for(int j = 0; j < width; j++) {
                 box[i][j].print();
                 System.out.print(' ');
             }
+            System.out.print("| " + i);
             System.out.println();
         }
+        
+        System.out.print("└ ");
+        for(int i = 0; i < width; i++) {
+            System.out.print('─');
+            System.out.print(' ');
+        }
+        System.out.println('┘');
     }
 }
