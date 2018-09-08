@@ -1,5 +1,8 @@
 package gamecomponents;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -132,5 +135,65 @@ public class MineBoxTest {
     public void openBox_boxIsNotOpenAndhasNoFlagAndMethodInvoked_returnTrue() {
         MineBox closedBox = new MineBox();
         Assert.assertTrue(closedBox.openBox());
+    }
+
+    @Test
+    public void print_flaggedBox_printFlag() {
+        MineBox box = new MineBox();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(output));
+
+        box.toggleFlag();
+        box.print();
+        Assert.assertEquals("\u2691", output.toString());
+    }
+
+    @Test
+    public void print_unopenedBox_printWhiteSquare() {
+        MineBox box = new MineBox();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(output));
+
+        box.print();
+
+        Assert.assertEquals("\u25A1", output.toString());
+    }
+
+    @Test
+    public void print_safeOpenedBox_printBlackSquare() {
+        MineBox box = new MineBox();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(output));
+
+        box.openBox();
+        box.print();
+
+        Assert.assertEquals("\u25A0", output.toString());
+    }
+
+    @Test
+    public void print_unsafeOpenedBox_printDangerLevel() {
+        MineBox box = new MineBox();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(output));
+
+        box.increaseDangerLevel();
+        box.openBox();
+        box.print();
+
+        Assert.assertEquals("1", output.toString());
+    }
+
+    @Test
+    public void print_minedBox_printMine() {
+        MineBox box = new MineBox();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(output));
+
+        box.placeMine();
+        box.openBox();
+        box.print();
+
+        Assert.assertEquals("\u2600", output.toString());
     }
 }

@@ -56,4 +56,20 @@ public class MineBox {
     int getDangerLevel() {
         return dangerLevel;
     }
+
+    void print() {
+        if (flag) {
+            System.out.print('\u2691');
+        } else if (!open) {
+            System.out.print('\u25A1');
+        } else if (!mine) {
+            if (dangerLevel == 0) {
+                System.out.print('\u25A0');
+            } else {
+                System.out.print(dangerLevel);
+            }
+        } else {
+            System.out.print('\u2600');
+        }
+    }
 }

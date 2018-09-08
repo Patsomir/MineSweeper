@@ -110,4 +110,12 @@ public class MineField {
     int getWidth() {
         return width;
     }
+    
+    void print() {
+        for(int i = 0; i < heigth; i++) {
+            for(int j = 0; j < width; j++) {
+                box[i][j].print();
+            }
+        }
+    }
 }
