@@ -145,7 +145,7 @@ public class MineBoxTest {
 
         box.toggleFlag();
         box.print();
-        Assert.assertEquals("\u2691", output.toString());
+        Assert.assertEquals("X", output.toString());
     }
 
     @Test
@@ -156,7 +156,7 @@ public class MineBoxTest {
 
         box.print();
 
-        Assert.assertEquals("\u25A1", output.toString());
+        Assert.assertEquals("\u25A0", output.toString());
     }
 
     @Test
@@ -168,7 +168,7 @@ public class MineBoxTest {
         box.openBox();
         box.print();
 
-        Assert.assertEquals("\u25A0", output.toString());
+        Assert.assertEquals("\u25A1", output.toString());
     }
 
     @Test

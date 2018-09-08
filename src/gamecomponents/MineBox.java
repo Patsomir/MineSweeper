@@ -59,12 +59,12 @@ public class MineBox {
 
     void print() {
         if (flag) {
-            System.out.print('\u2691');
+            System.out.print('X');
         } else if (!open) {
-            System.out.print('\u25A1');
+            System.out.print('\u25A0');
         } else if (!mine) {
             if (dangerLevel == 0) {
-                System.out.print('\u25A0');
+                System.out.print('\u25A1');
             } else {
                 System.out.print(dangerLevel);
             }

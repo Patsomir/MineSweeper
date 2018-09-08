@@ -5,11 +5,11 @@ import java.util.Scanner;
 public class Player {
     private Scanner userInput;
 
-    Player() {
+    public Player() {
         userInput = new Scanner(System.in);
     }
 
-    Command parseInput() {
+    public Command parseInput() {
         String action;
         int x;
         int y;

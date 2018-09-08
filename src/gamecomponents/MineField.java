@@ -8,7 +8,7 @@ public class MineField {
     private int openedBoxesCount;
     private boolean explosion;
 
-    MineField(int width, int heigth) {
+    public MineField(int width, int heigth) {
         this.heigth = heigth;
         this.width = width;
         box = new MineBox[heigth][width];
@@ -22,7 +22,7 @@ public class MineField {
         explosion = false;
     }
 
-    boolean placeMine(int x, int y) {
+    public boolean placeMine(int x, int y) {
         if (box[y][x].placeMine()) {
             mineCount++;
             for (int i = y - 1; i <= y + 1; i++) {
@@ -37,14 +37,14 @@ public class MineField {
         return false;
     }
 
-    boolean toggleFlag(int x, int y) {
+    public boolean toggleFlag(int x, int y) {
         if (box[y][x].toggleFlag()) {
             return true;
         }
         return false;
     }
 
-    boolean openBox(int x, int y) {
+    public boolean openBox(int x, int y) {
         if (box[y][x].openBox()) {
             openedBoxesCount++;
             if (box[y][x].hasMine()) {
@@ -91,7 +91,7 @@ public class MineField {
         explosion = true;
     }
 
-    boolean hasExploded() {
+    public boolean hasExploded() {
         return explosion;
     }
 
@@ -99,7 +99,7 @@ public class MineField {
         return mineCount;
     }
 
-    int getOpenedBoxesCount() {
+    public int getOpenedBoxesCount() {
         return openedBoxesCount;
     }
 
@@ -111,11 +111,13 @@ public class MineField {
         return width;
     }
     
-    void print() {
+    public void print() {
         for(int i = 0; i < heigth; i++) {
             for(int j = 0; j < width; j++) {
                 box[i][j].print();
+                System.out.print(' ');
             }
+            System.out.println();
         }
     }
 }
