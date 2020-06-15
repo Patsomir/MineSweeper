@@ -130,12 +130,12 @@ public class MineField {
             System.out.print(' ');
         }
         System.out.println();
-        System.out.print("┌ ");
+        System.out.print("\u250c ");
         for(int i = 0; i < width; i++) {
             System.out.print('─');
             System.out.print(' ');
         }
-        System.out.println('┐');
+        System.out.println('\u2510');
         
         for(int i = 0; i < heigth; i++) {
             System.out.print("| ");
@@ -147,11 +147,11 @@ public class MineField {
             System.out.println();
         }
         
-        System.out.print("└ ");
+        System.out.print("\u2514 ");
         for(int i = 0; i < width; i++) {
             System.out.print('─');
             System.out.print(' ');
         }
-        System.out.println('┘');
+        System.out.println('\u2518');
     }
 }
